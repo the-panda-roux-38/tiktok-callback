@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Callback</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #111; color: #fff; }
+        .box { text-align: center; padding: 40px; border-radius: 12px; background: #222; max-width: 500px; }
+        h1 { color: #fe2c55; }
+        code { background: #333; padding: 10px 15px; border-radius: 6px; word-break: break-all; font-size: 14px; user-select: all; }
+        .copy-btn { margin-top: 15px; padding: 10px 25px; background: #fe2c55; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+        .copy-btn:hover { background: #e0244b; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🐼 TikTok Callback</h1>
+        <p>Le code d'autorisation TikTok :</p>
+        <div id="code"></div>
+        <br>
+        <button class="copy-btn" onclick="copyCode()">📋 Copier le code</button>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        if (code) {
+            document.getElementById('code').innerHTML = `<code>${code}</code>`;
+            navigator.clipboard.writeText(code);
+        } else {
+            document.getElementById('code').innerHTML = '<p style="color: #888;">Aucun code reçu. Ouvrez le lien d\'autorisation depuis le bot.</p>';
+        }
+        function copyCode() {
+            navigator.clipboard.writeText(code);
+            alert('Code copié !');
+        }
+    </script>
+</body>
+</html>
